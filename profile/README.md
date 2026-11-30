@@ -51,7 +51,7 @@ npm install @redkern/node-red-gateway
 | :---: | --- | --- | --- |
 | <img src="./assets/gateway.svg" width="36" alt=""> | [`@redkern/node-red-gateway`](https://github.com/redkern/node-red-gateway) | Gateway between Node-RED instances over WebSocket: distributed rate limiting (GCRA), Redis Streams queue, idempotency, deadlines and retries | [![npm](https://img.shields.io/npm/v/@redkern/node-red-gateway?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-gateway) |
 | <img src="./assets/kafka.svg" width="36" alt=""> | [`@redkern/node-red-kafka`](https://github.com/redkern/node-red-kafka) | Kafka on librdkafka: consumer groups with manual ack, Protobuf and Avro via Schema Registry, SCRAM | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
-| <img src="./assets/redis.svg" width="36" alt=""> | [`@redkern/node-red-redis`](https://github.com/redkern/node-red-redis) | Redis commands, Pub/Sub and Streams with consumer groups, PEL recovery, DLQ, backpressure and drain for rollouts | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
+| <img src="./assets/redis.svg" width="36" alt=""> | [`@redkern/node-red-redis`](https://github.com/redkern/node-red-redis) | Redis commands, Pub/Sub and Streams with consumer groups, PEL recovery, DLQ, backpressure and drain for rollouts | [![npm](https://img.shields.io/npm/v/@redkern/node-red-redis?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-redis) |
 | <img src="./assets/snowflake.svg" width="36" alt=""> | [`@redkern/node-red-snowflake`](https://github.com/redkern/node-red-snowflake) | Snowflake queries with key-pair auth, a managed connection pool, timeouts, cancellation and row limits | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
 
 #### Control and orchestrate
@@ -59,16 +59,16 @@ npm install @redkern/node-red-gateway
 | | Package | What it does | Status |
 | :---: | --- | --- | --- |
 | <img src="./assets/scheduler.svg" width="36" alt=""> | [`@redkern/node-red-scheduler`](https://github.com/redkern/node-red-scheduler) | Schedules built in the editor instead of cron: a timezone per schedule, a preview of the next runs, overlap protection and optional run-once across pods | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
-| <img src="./assets/flow-control.svg" width="36" alt=""> | [`@redkern/node-red-flow-control`](https://github.com/redkern/node-red-flow-control) | Flow control shared by all pods through Redis: idempotency with claim and commit, rate limits and per-key frequency caps, semaphores, retries with backoff and DLQ, message rate meters | ![planned](https://img.shields.io/badge/planned-d0d7de) |
-| <img src="./assets/jobs.svg" width="36" alt=""> | [`@redkern/node-red-jobs`](https://github.com/redkern/node-red-jobs) | Delayed jobs that survive restarts: schedule by job ID, cancel by tag, workers that claim jobs atomically across pods, ack and nack with retry and DLQ | ![planned](https://img.shields.io/badge/planned-d0d7de) |
-| <img src="./assets/journey.svg" width="36" alt=""> | [`@redkern/node-red-journey`](https://github.com/redkern/node-red-journey) | Persistent state machines for multi-step journeys: definitions versioned in Git, per-entity state in Redis, timers, atomic transitions across pods | ![planned](https://img.shields.io/badge/planned-d0d7de) |
+| <img src="./assets/flow-control.svg" width="36" alt=""> | [`@redkern/node-red-flow-control`](https://github.com/redkern/node-red-flow-control) | Flow control shared by all pods through Redis: idempotency with claim and commit, rate limits and per-key frequency caps, semaphores, retries with backoff and DLQ, message rate meters | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
+| <img src="./assets/jobs.svg" width="36" alt=""> | [`@redkern/node-red-jobs`](https://github.com/redkern/node-red-jobs) | Delayed jobs that survive restarts: schedule by job ID, cancel by tag, workers that claim jobs atomically across pods, ack and nack with retry and DLQ | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
+| <img src="./assets/journey.svg" width="36" alt=""> | [`@redkern/node-red-journey`](https://github.com/redkern/node-red-journey) | Persistent state machines for multi-step journeys: definitions versioned in Git, per-entity state in Redis, timers, atomic transitions across pods | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
 
 #### Observe and ship
 
 | | Package | What it does | Status |
 | :---: | --- | --- | --- |
 | <img src="./assets/prometheus.svg" width="36" alt=""> | [`@redkern/node-red-prometheus`](https://github.com/redkern/node-red-prometheus) | Contract-based Prometheus metrics with cardinality limits; one `/metrics` for all redkern palettes | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
-| <img src="./assets/flow-splitter.svg" width="36" alt=""> | [`@redkern/node-red-flow-splitter`](https://github.com/redkern/node-red-flow-splitter) | Editor plugin that splits `flows.json` into per-tab files with stable names for Git review and audit trails | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
+| <img src="./assets/flow-splitter.svg" width="36" alt=""> | [`@redkern/node-red-flow-splitter`](https://github.com/redkern/node-red-flow-splitter) | Editor plugin that splits `flows.json` into per-tab files with stable names for Git review and audit trails | [![npm](https://img.shields.io/npm/v/@redkern/node-red-flow-splitter?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-flow-splitter) |
 
 #### Foundation
 
