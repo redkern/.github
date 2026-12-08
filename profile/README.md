@@ -15,8 +15,8 @@
 <p align="center"><b>Node-RED is great until the second pod.</b></p>
 
 Then the `delay` node limits each pod on its own, an `inject` fires once per replica, a redeploy drops in-flight
-messages and a retry lives in memory until the next restart. **redkern** is a set of palettes built for that moment:
-state lives where every pod can see it, rollouts are safe, and every node tells you what it is doing.
+messages and a retry lives in memory until the next restart. **redkern** builds palettes for reliable runtimes and
+maintainable flows: shared state across pods, safer rollouts, and editor tools to navigate, review and coordinate work.
 
 <p align="center">
   <picture>
@@ -39,7 +39,31 @@ state lives where every pod can see it, rollouts are safe, and every node tells 
 
 ## Palettes
 
-Each palette works on its own. Install only what you need:
+Each palette works on its own. Pick a job below, then install only what you need.
+
+<p align="center">
+  <a href="#move-data">Move data</a> ·
+  <a href="#coordinate-work-across-pods">Coordinate work across pods</a> ·
+  <a href="#organize-and-review-flows">Organize and review flows</a> ·
+  <a href="#collaborate-in-the-editor">Collaborate in the editor</a> ·
+  <a href="#observe-runtimes">Observe runtimes</a>
+</p>
+
+<details>
+<summary><strong>Choose a starting point</strong></summary>
+
+| If you want to... | Start with |
+| --- | --- |
+| Share rate limits, retries or idempotency across replicas | [Flow Control](https://github.com/redkern/node-red-flow-control) |
+| Schedule work, run delayed jobs or manage long-lived journeys | [Scheduler](https://github.com/redkern/node-red-scheduler), [Jobs](https://github.com/redkern/node-red-jobs), [Journey](https://github.com/redkern/node-red-journey) |
+| Connect instances or work with Redis, Kafka or Snowflake | [Gateway](https://github.com/redkern/node-red-gateway), [Redis](https://github.com/redkern/node-red-redis), [Kafka](https://github.com/redkern/node-red-kafka), [Snowflake](https://github.com/redkern/node-red-snowflake) |
+| Navigate a large project, map dependencies or review changes | [Folders](https://github.com/redkern/node-red-flow-folders), [Flow Atlas](https://github.com/redkern/node-red-flow-atlas), [Review](https://github.com/redkern/node-red-review), [Flow Splitter](https://github.com/redkern/node-red-flow-splitter) |
+| See who's editing and where undeployed changes are | [Presence](https://github.com/redkern/node-red-presence) |
+| Export metrics from redkern palettes | [Prometheus](https://github.com/redkern/node-red-prometheus) |
+
+</details>
+
+For example, to connect Node-RED instances:
 
 ```bash
 npm install @redkern/node-red-gateway
@@ -54,7 +78,7 @@ npm install @redkern/node-red-gateway
 | <img src="./assets/redis.svg" width="36" alt=""> | [`@redkern/node-red-redis`](https://github.com/redkern/node-red-redis) | Redis commands, Pub/Sub and Streams with consumer groups, PEL recovery, DLQ, backpressure and drain for rollouts | [![npm](https://img.shields.io/npm/v/@redkern/node-red-redis?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-redis) |
 | <img src="./assets/snowflake.svg" width="36" alt=""> | [`@redkern/node-red-snowflake`](https://github.com/redkern/node-red-snowflake) | Snowflake queries with key-pair auth, a managed connection pool, timeouts, cancellation and row limits | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
 
-#### Control and orchestrate
+#### Coordinate work across pods
 
 | | Package | What it does | Status |
 | :---: | --- | --- | --- |
@@ -63,12 +87,26 @@ npm install @redkern/node-red-gateway
 | <img src="./assets/jobs.svg" width="36" alt=""> | [`@redkern/node-red-jobs`](https://github.com/redkern/node-red-jobs) | Delayed jobs that survive restarts: schedule by job ID, cancel by tag, workers that claim jobs atomically across pods, ack and nack with retry and DLQ | [![npm](https://img.shields.io/npm/v/@redkern/node-red-jobs?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-jobs) |
 | <img src="./assets/journey.svg" width="36" alt=""> | [`@redkern/node-red-journey`](https://github.com/redkern/node-red-journey) | Persistent state machines for multi-step journeys: definitions versioned in Git, per-entity state in Redis, timers, atomic transitions across pods | [![npm](https://img.shields.io/npm/v/@redkern/node-red-journey?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-journey) |
 
-#### Observe and ship
+#### Organize and review flows
+
+| | Package | What it does | Status |
+| :---: | --- | --- | --- |
+| — | [`@redkern/node-red-flow-folders`](https://github.com/redkern/node-red-flow-folders) | Group tabs into folders and switch between them with searchable navigation, without patching Node-RED's tab bar | [![npm](https://img.shields.io/npm/v/@redkern/node-red-flow-folders?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-flow-folders) |
+| — | [`@redkern/node-red-flow-atlas`](https://github.com/redkern/node-red-flow-atlas) | Generate a deterministic dependency map from deployed flows, with a searchable editor sidebar and CLI checks | [![npm](https://img.shields.io/npm/v/@redkern/node-red-flow-atlas?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-flow-atlas) |
+| — | [`@redkern/node-red-review`](https://github.com/redkern/node-red-review) | Compare editor flows with deployed state or project history; inspect node, wiring and code changes without exposing credentials | [![npm](https://img.shields.io/npm/v/@redkern/node-red-review?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-review) |
+| <img src="./assets/flow-splitter.svg" width="36" alt=""> | [`@redkern/node-red-flow-splitter`](https://github.com/redkern/node-red-flow-splitter) | Split `flows.json` into per-tab files with stable names for Git review and audit trails | [![npm](https://img.shields.io/npm/v/@redkern/node-red-flow-splitter?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-flow-splitter) |
+
+#### Collaborate in the editor
+
+| | Package | What it does | Status |
+| :---: | --- | --- | --- |
+| — | [`@redkern/node-red-presence`](https://github.com/redkern/node-red-presence) | See active editors, tabs with undeployed changes and soft claims; claims coordinate work but never block deploys | [![npm](https://img.shields.io/npm/v/@redkern/node-red-presence?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-presence) |
+
+#### Observe runtimes
 
 | | Package | What it does | Status |
 | :---: | --- | --- | --- |
 | <img src="./assets/prometheus.svg" width="36" alt=""> | [`@redkern/node-red-prometheus`](https://github.com/redkern/node-red-prometheus) | Contract-based Prometheus metrics with cardinality limits; one `/metrics` for all redkern palettes | [![npm](https://img.shields.io/npm/v/@redkern/node-red-prometheus?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-prometheus) |
-| <img src="./assets/flow-splitter.svg" width="36" alt=""> | [`@redkern/node-red-flow-splitter`](https://github.com/redkern/node-red-flow-splitter) | Editor plugin that splits `flows.json` into per-tab files with stable names for Git review and audit trails | [![npm](https://img.shields.io/npm/v/@redkern/node-red-flow-splitter?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-flow-splitter) |
 
 #### Foundation
 
@@ -76,7 +114,7 @@ npm install @redkern/node-red-gateway
 | :---: | --- | --- | --- |
 | <img src="./assets/kit.svg" width="36" alt=""> | [`@redkern/node-red-kit`](https://github.com/redkern/node-red-kit) | Zero-dependency runtime library shared by all redkern packages: config, secrets, auth, lifecycle, resilience, Redis client factory, metrics | [![npm](https://img.shields.io/npm/v/@redkern/node-red-kit?label=npm&color=D0D7DE)](https://www.npmjs.com/package/@redkern/node-red-kit) |
 
-<sub>**npm** published and stable · **in development** pre-releases on GitHub Releases · **planned** designed, not started</sub>
+<sub>npm badges show the latest published version; see each repository for release notes and preview builds.</sub>
 
 ## Principles
 
@@ -118,8 +156,8 @@ Data names such as Redis keys, Kafka group IDs and metric names never change, so
 </td>
 <td valign="top">
 
-**One look in the editor**<br>
-Each palette has its own color and icon motif, and every node shows its live state in the status line.
+**Editor-native tools**<br>
+Runtime nodes surface state in the editor; navigation, presence and review use Node-RED's editor experience.
 
 </td>
 </tr>
