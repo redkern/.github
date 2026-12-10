@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="declension">
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11" fill="#F2DF8C" stroke="#000" stroke-opacity="0.22" stroke-width="1.5"/>
+<path d="M7 33l6 -18l6 18 M9.2 27h7.6 M23 24h4 M27 24c4 0 3 -9 7 -9 M27 24h7 M27 24c4 0 3 9 7 9" fill="none" stroke="#fff" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.4 15a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0 M35.4 24a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0 M35.4 33a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0" fill="#fff"/>
+</svg>
