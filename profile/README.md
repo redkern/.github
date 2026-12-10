@@ -57,8 +57,9 @@ Each palette works on its own. Pick a job below, then install only what you need
 | Share rate limits, retries or idempotency across replicas | [Flow Control](https://github.com/redkern/node-red-flow-control) |
 | Schedule work, run delayed jobs or manage long-lived journeys | [Scheduler](https://github.com/redkern/node-red-scheduler), [Jobs](https://github.com/redkern/node-red-jobs), [Journey](https://github.com/redkern/node-red-journey) |
 | Connect instances or work with Redis, Kafka or Snowflake | [Gateway](https://github.com/redkern/node-red-gateway), [Redis](https://github.com/redkern/node-red-redis), [Kafka](https://github.com/redkern/node-red-kafka), [Snowflake](https://github.com/redkern/node-red-snowflake) |
+| Normalize and decline Ukrainian personal names | [Declension](https://github.com/redkern/node-red-declension) |
 | Navigate a large project, map dependencies or review changes | [Folders](https://github.com/redkern/node-red-flow-folders), [Flow Atlas](https://github.com/redkern/node-red-flow-atlas), [Review](https://github.com/redkern/node-red-review), [Flow Splitter](https://github.com/redkern/node-red-flow-splitter) |
-| See who's editing and where undeployed changes are | [Presence](https://github.com/redkern/node-red-presence) |
+| Debug across pods or see who's editing and where undeployed changes are | [Cluster Debug](https://github.com/redkern/node-red-cluster-debug), [Presence](https://github.com/redkern/node-red-presence) |
 | Export metrics from redkern palettes | [Prometheus](https://github.com/redkern/node-red-prometheus) |
 
 </details>
@@ -77,6 +78,7 @@ npm install @redkern/node-red-gateway
 | <img src="./assets/kafka.svg" width="36" alt=""> | [`@redkern/node-red-kafka`](https://github.com/redkern/node-red-kafka) | Kafka on librdkafka: consumer groups with manual ack, Protobuf and Avro via Schema Registry, SCRAM | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
 | <img src="./assets/redis.svg" width="36" alt=""> | [`@redkern/node-red-redis`](https://github.com/redkern/node-red-redis) | Redis commands, Pub/Sub and Streams with consumer groups, PEL recovery, DLQ, backpressure and drain for rollouts | [![npm](https://img.shields.io/npm/v/@redkern/node-red-redis?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-redis) |
 | <img src="./assets/snowflake.svg" width="36" alt=""> | [`@redkern/node-red-snowflake`](https://github.com/redkern/node-red-snowflake) | Snowflake queries with key-pair auth, a managed connection pool, timeouts, cancellation and row limits | [![npm](https://img.shields.io/npm/v/@redkern/node-red-snowflake?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-snowflake) |
+| — | [`@redkern/node-red-declension`](https://github.com/redkern/node-red-declension) | Normalize and decline Ukrainian personal names with grammatical-gender detection and explicit fallback outputs | ![in development](https://img.shields.io/badge/in%20development-6e7681) |
 
 #### Coordinate work across pods
 
@@ -101,6 +103,7 @@ npm install @redkern/node-red-gateway
 | | Package | What it does | Status |
 | :---: | --- | --- | --- |
 | — | [`@redkern/node-red-presence`](https://github.com/redkern/node-red-presence) | See active editors, tabs with undeployed changes and soft claims; claims coordinate work but never block deploys | [![npm](https://img.shields.io/npm/v/@redkern/node-red-presence?label=npm&color=A9DCD6)](https://www.npmjs.com/package/@redkern/node-red-presence) |
+| — | [`@redkern/node-red-cluster-debug`](https://github.com/redkern/node-red-cluster-debug) | Relay debug records, statuses and warnings from Node-RED workers to a master editor across a Redis-connected cluster | ![alpha](https://img.shields.io/badge/alpha-6e7681) |
 
 #### Observe runtimes
 
